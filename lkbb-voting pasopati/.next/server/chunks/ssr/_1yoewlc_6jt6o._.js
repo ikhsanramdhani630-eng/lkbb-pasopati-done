@@ -1,0 +1,3 @@
+module.exports=[66188,a=>{"use strict";var b=a.i(7997),c=a.i(7216),d=a.i(17090);a.s(["default",0,function(){return(0,b.jsx)("div",{className:"mx-auto max-w-md px-5 py-24 text-center",children:(0,b.jsxs)(d.f,{className:"p-8",children:[(0,b.jsx)("h1",{className:"display text-xl text-[#FCE38A]",children:"Halaman tidak ditemukan."}),(0,b.jsx)("p",{className:"mt-2 text-sm text-[rgba(252,227,138,0.78)]",children:"Halaman yang Anda cari tidak tersedia."}),(0,b.jsx)(c.f,{href:"/",className:"mt-5",children:"Kembali ke Beranda"})]})})}])},2894,function(a){a.n(a.i(66188))},17090,a=>{"use strict";var b=a.i(7997);a.s(["f",0,function({children:a,className:c=""}){return(0,b.jsx)("div",{className:`gold-panel ${c}`,children:a})}])}];
+
+//# sourceMappingURL=_1yoewlc_6jt6o._.js.map

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 76, "column": 0}, "map": {"version":3,"sources":["file:///E:/laragon/www/lkbb-voting%20pasopati/lkbb-voting%20pasopati/app/portal/route.ts"],"sourcesContent":["import { readFile } from \"node:fs/promises\"\nimport path from \"node:path\"\n\nexport const runtime = \"nodejs\"\nexport const dynamic = \"force-dynamic\"\n\nexport async function GET() {\n  const html = await readFile(path.join(process.cwd(), \"portal.html\"), \"utf8\")\n\n  return new Response(html, {\n    headers: {\n      \"Content-Type\": \"text/html; charset=utf-8\",\n      \"Cache-Control\": \"no-store\",\n    },\n  })\n}\n"],"names":["runtime","dynamic","GET","html","join","process","cwd","Response","headers"],"mappings":";;;;;;;;AAAA;AACA;;;AAEO,MAAMA,UAAU;AAChB,MAAMC,UAAU;AAEhB,eAAeC;IACpB,MAAMC,OAAO,MAAM,IAAA,iJAAQ,EAAC,4HAAI,CAACC,IAAI,CAACC,QAAQC,GAAG,IAAI,gBAAgB;IAErE,OAAO,IAAIC,SAASJ,MAAM;QACxBK,SAAS;YACP,gBAAgB;YAChB,iBAAiB;QACnB;IACF;AACF"}}]
+}

@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/hasil/layout,_N_T_/hasil/page,_N_T_/hasil"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/hasil/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/79d5bce8123193834fdf4225996e7b235a80bdc4e303f6c41cc4fde13d9231c2/$/hasil",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/hasil/page"
+    },
+    "isFallback": false
+  }
+}

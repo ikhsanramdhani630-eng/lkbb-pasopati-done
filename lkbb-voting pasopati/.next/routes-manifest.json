@@ -1,0 +1,273 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [
+      {
+        "source": "/api/auth/csrf",
+        "destination": "http://127.0.0.1:8000/api/auth/csrf",
+        "regex": "^/api/auth/csrf(?:/)?$"
+      },
+      {
+        "source": "/api/auth/login",
+        "destination": "http://127.0.0.1:8000/api/auth/login",
+        "regex": "^/api/auth/login(?:/)?$"
+      },
+      {
+        "source": "/api/auth/me",
+        "destination": "http://127.0.0.1:8000/api/auth/me",
+        "regex": "^/api/auth/me(?:/)?$"
+      },
+      {
+        "source": "/api/auth/logout",
+        "destination": "http://127.0.0.1:8000/api/auth/logout",
+        "regex": "^/api/auth/logout(?:/)?$"
+      },
+      {
+        "source": "/api/school/report",
+        "destination": "http://127.0.0.1:8000/api/school/report",
+        "regex": "^/api/school/report(?:/)?$"
+      },
+      {
+        "source": "/api/health",
+        "destination": "http://127.0.0.1:8000/api/health",
+        "regex": "^/api/health(?:/)?$"
+      },
+      {
+        "source": "/api/state",
+        "destination": "http://127.0.0.1:8000/api/state",
+        "regex": "^/api/state(?:/)?$"
+      },
+      {
+        "source": "/api/schools",
+        "destination": "http://127.0.0.1:8000/api/schools",
+        "regex": "^/api/schools(?:/)?$"
+      },
+      {
+        "source": "/api/matrix",
+        "destination": "http://127.0.0.1:8000/api/matrix",
+        "regex": "^/api/matrix(?:/)?$"
+      },
+      {
+        "source": "/api/rekap",
+        "destination": "http://127.0.0.1:8000/api/rekap",
+        "regex": "^/api/rekap(?:/)?$"
+      },
+      {
+        "source": "/api/temp",
+        "destination": "http://127.0.0.1:8000/api/temp",
+        "regex": "^/api/temp(?:/)?$"
+      },
+      {
+        "source": "/api/live-score",
+        "destination": "http://127.0.0.1:8000/api/live-score",
+        "regex": "^/api/live-score(?:/)?$"
+      },
+      {
+        "source": "/api/public/live-score",
+        "destination": "http://127.0.0.1:8000/api/public/live-score",
+        "regex": "^/api/public/live-score(?:/)?$"
+      },
+      {
+        "source": "/api/scores/draft",
+        "destination": "http://127.0.0.1:8000/api/scores/draft",
+        "regex": "^/api/scores/draft(?:/)?$"
+      },
+      {
+        "source": "/api/scores/submit",
+        "destination": "http://127.0.0.1:8000/api/scores/submit",
+        "regex": "^/api/scores/submit(?:/)?$"
+      },
+      {
+        "source": "/api/scores/drafts",
+        "destination": "http://127.0.0.1:8000/api/scores/drafts",
+        "regex": "^/api/scores/drafts(?:/)?$"
+      },
+      {
+        "source": "/api/scores/unlock",
+        "destination": "http://127.0.0.1:8000/api/scores/unlock",
+        "regex": "^/api/scores/unlock(?:/)?$"
+      },
+      {
+        "source": "/portal.html",
+        "destination": "/portal",
+        "regex": "^/portal\\.html(?:/)?$"
+      }
+    ],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/transactions/[orderId]",
+      "regex": "^/api/transactions/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPorderId": "nxtPorderId"
+      },
+      "namedRegex": "^/api/transactions/(?<nxtPorderId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/vote/[id]",
+      "regex": "^/vote/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/vote/(?<nxtPid>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/api/cron/close-voting",
+      "regex": "^/api/cron/close\\-voting(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cron/close\\-voting(?:/)?$"
+    },
+    {
+      "page": "/api/midtrans/notification",
+      "regex": "^/api/midtrans/notification(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/midtrans/notification(?:/)?$"
+    },
+    {
+      "page": "/api/teams",
+      "regex": "^/api/teams(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/teams(?:/)?$"
+    },
+    {
+      "page": "/api/top-voters",
+      "regex": "^/api/top\\-voters(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/top\\-voters(?:/)?$"
+    },
+    {
+      "page": "/api/transactions",
+      "regex": "^/api/transactions(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/transactions(?:/)?$"
+    },
+    {
+      "page": "/api/trending",
+      "regex": "^/api/trending(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/trending(?:/)?$"
+    },
+    {
+      "page": "/api/vote-gifts",
+      "regex": "^/api/vote\\-gifts(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/vote\\-gifts(?:/)?$"
+    },
+    {
+      "page": "/dermawan",
+      "regex": "^/dermawan(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dermawan(?:/)?$"
+    },
+    {
+      "page": "/dukung",
+      "regex": "^/dukung(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dukung(?:/)?$"
+    },
+    {
+      "page": "/faq",
+      "regex": "^/faq(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/faq(?:/)?$"
+    },
+    {
+      "page": "/hasil",
+      "regex": "^/hasil(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hasil(?:/)?$"
+    },
+    {
+      "page": "/jadwal",
+      "regex": "^/jadwal(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/jadwal(?:/)?$"
+    },
+    {
+      "page": "/peringkat",
+      "regex": "^/peringkat(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/peringkat(?:/)?$"
+    },
+    {
+      "page": "/portal",
+      "regex": "^/portal(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal(?:/)?$"
+    },
+    {
+      "page": "/tentang",
+      "regex": "^/tentang(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tentang(?:/)?$"
+    },
+    {
+      "page": "/top-voter",
+      "regex": "^/top\\-voter(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/top\\-voter(?:/)?$"
+    },
+    {
+      "page": "/voting",
+      "regex": "^/voting(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/voting(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

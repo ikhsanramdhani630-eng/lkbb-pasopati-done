@@ -1,0 +1,160 @@
+.navigation {
+  position: fixed;
+  z-index: 50;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  left: 12px;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  width: auto;
+  max-width: 455px;
+  height: 74px;
+  margin-inline: auto;
+  padding: 6px;
+
+  border: 1px solid var(--gold-mid);
+  border-radius: 18px;
+
+  background: linear-gradient(
+    180deg,
+    var(--bg-espresso),
+    var(--bg-obsidian) 55%,
+    var(--bg-espresso)
+  );
+
+  box-shadow:
+    inset 0 1px 0 #fff6,
+    0 -6px 24px #0005;
+}
+
+.floatingTrack {
+  position: absolute;
+  top: -20px;
+  left: 6px;
+
+  display: grid;
+  place-items: center;
+
+  width: calc((100% - 12px) / 4);
+  height: 50px;
+
+  pointer-events: none;
+  opacity: 0;
+
+  transform: translateX(calc(var(--index) * 100%));
+
+  transition:
+    transform 400ms cubic-bezier(.22, .8, .22, 1),
+    opacity 180ms ease;
+}
+
+.floatingTrack[data-visible="true"] {
+  opacity: 1;
+}
+
+.floatingTrack::before {
+  content: "";
+
+  width: 50px;
+  height: 50px;
+
+  border: 1px solid var(--gold-light);
+  border-radius: 50%;
+
+  background: linear-gradient(
+    180deg,
+    var(--gold-light),
+    var(--gold-mid) 60%,
+    var(--gold-mid)
+  );
+
+  box-shadow:
+    0 0 0 2px var(--bg-espresso),
+    0 7px 16px #0005;
+}
+
+.link {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+
+  min-width: 0;
+  padding: 6px 2px;
+  border-radius: 12px;
+
+  color: var(--gold-bright);
+  text-decoration: none;
+  opacity: .8;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform 140ms ease,
+    opacity 180ms ease;
+}
+
+.link[aria-current="page"] {
+  opacity: 1;
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+
+  transition:
+    transform 380ms cubic-bezier(.22, .8, .22, 1);
+}
+
+.iconWrap img {
+  width: 23px;
+  height: 23px;
+  margin: 0;
+  object-fit: contain;
+}
+
+.link[aria-current="page"] .iconWrap {
+  transform: translateY(-22px) scale(1.08);
+}
+
+.label {
+  white-space: nowrap;
+  font-size: clamp(9px, 2.5vw, 10px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.2px;
+}
+
+.link:active {
+  transform: scale(.96);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: -3px;
+}
+
+@media (min-width: 768px) {
+  .navigation {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatingTrack,
+  .link,
+  .iconWrap {
+    transition: none;
+  }
+}

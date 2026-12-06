@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dukung/layout,_N_T_/dukung/page,_N_T_/dukung"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dukung/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/5cf2312c05dff4376be9aa1a48d704a22aa68aeff555d2e51fd86a76a1679fdb/$/dukung",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/dukung/page"
+    },
+    "isFallback": false
+  }
+}

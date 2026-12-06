@@ -1,0 +1,3 @@
+{
+  "/vote/[id]/page": "app/vote/[id]/page.js"
+}

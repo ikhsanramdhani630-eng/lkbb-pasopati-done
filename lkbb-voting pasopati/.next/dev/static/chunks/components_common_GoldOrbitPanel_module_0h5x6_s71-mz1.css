@@ -1,0 +1,95 @@
+/* [project]/components/common/GoldOrbitPanel.module.css [app-client] (css) */
+.GoldOrbitPanel-module__syA00G__panel.GoldOrbitPanel-module__syA00G__panel {
+  --gold-orbit-play-state: paused;
+  --gold-orbit-hint: auto;
+  isolation: isolate;
+  box-sizing: border-box;
+  border: 1px solid rgba(var(--gold-rgb), .38);
+  background: linear-gradient(160deg, #1b2636f5 0%, #0d1522fa 100%);
+  border-radius: 20px;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 44px #000000c7;
+}
+
+.GoldOrbitPanel-module__syA00G__panel[data-orbit-active="true"] {
+  --gold-orbit-play-state: running;
+  --gold-orbit-hint: transform;
+}
+
+.GoldOrbitPanel-module__syA00G__panel:before {
+  z-index: 0;
+  width: var(--lkbb-card-ring-size, max(200%, 600px));
+  aspect-ratio: 1;
+  content: "";
+  pointer-events: none;
+  background: conic-gradient(from 0deg,
+    #101a2a 0deg,
+    #a57727 55deg,
+    #fff7d6 90deg,
+    #fce38a 120deg,
+    #9e6e16 165deg,
+    #101a2a 205deg,
+    var(--gold-mid) 275deg,
+    var(--gold-light) 310deg,
+    #101a2a 360deg);
+  animation: 4s linear infinite GoldOrbitPanel-module__syA00G__gold-card-spin;
+  animation-play-state: var(--gold-orbit-play-state);
+  will-change: var(--gold-orbit-hint);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(0);
+}
+
+.GoldOrbitPanel-module__syA00G__panel:after {
+  z-index: 1;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(160deg, #1b2636f5 0%, #0d1522fa 100%);
+  border-radius: 16px;
+  position: absolute;
+  inset: 4px;
+}
+
+.GoldOrbitPanel-module__syA00G__panel.GoldOrbitPanel-module__syA00G__gold:after {
+  background: linear-gradient(180deg,
+    var(--gold-light) 0%,
+    var(--gold-bright) 45%,
+    var(--gold-mid) 85%,
+    var(--gold-deep) 100%);
+}
+
+.GoldOrbitPanel-module__syA00G__panel.GoldOrbitPanel-module__syA00G__podium {
+  border-radius: 18px 18px 0 0;
+}
+
+.GoldOrbitPanel-module__syA00G__panel.GoldOrbitPanel-module__syA00G__podium:after {
+  border-radius: 14px 14px 0 0;
+}
+
+.GoldOrbitPanel-module__syA00G__content {
+  z-index: 2;
+  min-width: 0;
+  position: relative;
+}
+
+@keyframes GoldOrbitPanel-module__syA00G__gold-card-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .GoldOrbitPanel-module__syA00G__panel:before {
+    will-change: auto;
+    animation: none;
+  }
+}
+
+/*# sourceMappingURL=components_common_GoldOrbitPanel_module_0h5x6_s71-mz1.css.map*/

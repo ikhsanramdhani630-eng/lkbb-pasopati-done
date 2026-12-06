@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/peringkat/layout,_N_T_/peringkat/page,_N_T_/peringkat"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/peringkat/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/795cfdd2be5e8f25ebe2447dab92707d39b41d477e689eb34d8d5066abee567e/$/peringkat",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/peringkat/page"
+    },
+    "isFallback": false
+  }
+}

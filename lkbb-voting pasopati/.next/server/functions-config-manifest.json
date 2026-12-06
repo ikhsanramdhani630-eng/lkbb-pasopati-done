@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/cron/close-voting": {},
+    "/api/midtrans/notification": {},
+    "/api/teams": {},
+    "/api/top-voters": {},
+    "/api/transactions": {},
+    "/api/transactions/[orderId]": {},
+    "/api/vote-gifts": {},
+    "/portal": {}
+  }
+}

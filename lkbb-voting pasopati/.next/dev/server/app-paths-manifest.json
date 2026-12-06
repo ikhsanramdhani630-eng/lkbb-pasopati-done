@@ -1,0 +1,12 @@
+{
+  "/api/teams/route": "app/api/teams/route.js",
+  "/api/top-voters/route": "app/api/top-voters/route.js",
+  "/api/trending/route": "app/api/trending/route.js",
+  "/api/vote-gifts/route": "app/api/vote-gifts/route.js",
+  "/dukung/page": "app/dukung/page.js",
+  "/page": "app/page.js",
+  "/peringkat/page": "app/peringkat/page.js",
+  "/portal/route": "app/portal/route.js",
+  "/top-voter/page": "app/top-voter/page.js",
+  "/voting/page": "app/voting/page.js"
+}

@@ -1,0 +1,10 @@
+.env
+.env.*
+.vercel
+.next
+node_modules
+db/
+AGENTS.md
+CLAUDE.md
+tsconfig.tsbuildinfo
+*.log

@@ -1,0 +1,3 @@
+{
+  "/api/cron/close-voting/route": "app/api/cron/close-voting/route.js"
+}

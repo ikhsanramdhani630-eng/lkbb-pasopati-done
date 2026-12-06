@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///E:/laragon/www/lkbb-voting%20pasopati/lkbb-voting%20pasopati/app/loading.tsx"],"sourcesContent":["export default function Loading() {\r\n  return (\r\n    <div\r\n      className=\"mx-auto max-w-xl px-5 py-20\"\r\n      aria-label=\"Memuat konten\"\r\n      role=\"status\"\r\n    >\r\n      <div className=\"gold-shimmer h-8 rounded-lg\" />\r\n      <div className=\"gold-shimmer mt-5 h-72 rounded-[18px]\" />\r\n      <span className=\"sr-only\">Memuat...</span>\r\n    </div>\r\n  )\r\n}\r\n"],"names":["Loading","className","role"],"mappings":";;;;;;AAAe,SAASA;IACtB,qBACE,8OAAC;QACCC,WAAU;QACV,cAAW;QACXC,MAAK;;0BAEL,8OAAC;gBAAID,WAAU;;;;;;0BACf,8OAAC;gBAAIA,WAAU;;;;;;0BACf,8OAAC;gBAAKA,WAAU;0BAAU;;;;;;;;;;;;AAGhC"}}]
+}

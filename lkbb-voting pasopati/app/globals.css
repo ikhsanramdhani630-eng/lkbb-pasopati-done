@@ -1,0 +1,703 @@
+@import "tailwindcss";
+
+/* LKBB Pasopati Championship III — midnight marble and champagne gold */
+
+:root {
+  --bg-obsidian: #080e19;
+  --bg-espresso: #111a29;
+  --panel-dark: #131d2b;
+  --panel-gradient: linear-gradient(
+    160deg,
+    rgba(27, 38, 54, 0.96) 0%,
+    rgba(13, 21, 34, 0.98) 100%
+  );
+  --panel-border: 1px solid rgba(213, 176, 112, 0.38);
+  --panel-shadow: 0 20px 44px rgba(0, 0, 0, 0.78);
+
+  --gold-light: #fff3dc;
+  --gold-bright: #e7c98d;
+  --gold-mid: #c99f5a;
+  --gold-deep: #8e6737;
+  --gold-rgb: 213, 176, 112;
+  --text-cream: #f7f2e9;
+  --text-muted: rgba(231, 211, 176, 0.78);
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--bg-obsidian);
+    color-scheme: dark;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    color: var(--text-cream);
+    background-color: var(--bg-obsidian);
+    background-image:
+      radial-gradient(ellipse at 50% 10%, #1b2b40 0%, transparent 58%),
+      linear-gradient(145deg, #101a2a 0%, #080e19 68%, #070c15 100%);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: rgba(212, 175, 55, 0.32);
+    color: var(--gold-light);
+  }
+}
+
+@layer components {
+  /* ---------- Latar & dekorasi ---------- */
+  .page-bg {
+    min-height: 100dvh;
+    background-color: var(--bg-obsidian);
+    background-image:
+      radial-gradient(ellipse at 50% 10%, #1b2b40 0%, transparent 58%),
+      linear-gradient(145deg, #101a2a 0%, #080e19 68%, #070c15 100%);
+    background-attachment: fixed;
+  }
+
+  .pasopati-poster-frame {
+    padding: 5px;
+    border: 1px solid rgba(var(--gold-rgb), 0.68);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(255, 243, 220, 0.3), rgba(142, 103, 55, 0.18));
+    box-shadow:
+      0 24px 70px rgba(0, 0, 0, 0.48),
+      0 0 32px rgba(var(--gold-rgb), 0.16);
+  }
+
+  .pasopati-ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(201, 159, 90, 0.09), transparent 58%),
+      repeating-linear-gradient(128deg, transparent 0 145px, rgba(231, 201, 141, 0.018) 146px, transparent 148px);
+  }
+
+  .pasopati-ambient::before {
+    position: absolute;
+    inset: 16px 16px 0;
+    border: 1px solid rgba(213, 176, 112, 0.12);
+    border-bottom: 0;
+    border-radius: 48% 48% 0 0 / 10% 10% 0 0;
+    content: "";
+  }
+
+  .bg-particle-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .pasopati-column {
+    position: fixed;
+    top: 14%;
+    bottom: 17%;
+    z-index: 1;
+    width: 22px;
+    pointer-events: none;
+    border: 1px solid rgba(231, 201, 141, 0.16);
+    border-radius: 12px 12px 3px 3px;
+    background: linear-gradient(90deg, transparent, rgba(231, 201, 141, 0.045), transparent);
+    box-shadow: 0 0 28px rgba(201, 159, 90, 0.06);
+  }
+
+  .pasopati-column-left {
+    left: 3%;
+  }
+
+  .pasopati-column-right {
+    right: 3%;
+  }
+
+  .event-ornament-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .event-ornament {
+    position: absolute;
+    display: block;
+    max-width: none;
+    object-fit: contain;
+    user-select: none;
+  }
+
+  .event-curtain {
+    top: 0;
+    width: min(36vw, 460px);
+    opacity: 0.78;
+  }
+
+  .event-curtain-left {
+    left: -1%;
+  }
+
+  .event-curtain-right {
+    right: -1%;
+  }
+
+  .event-statue {
+    bottom: -36px;
+    width: clamp(130px, 14vw, 200px);
+    opacity: 0.28;
+  }
+
+  .event-statue-left {
+    left: -34px;
+  }
+
+  .event-statue-right {
+    right: -34px;
+  }
+
+  .event-vase {
+    display: none;
+    bottom: -10px;
+    width: clamp(94px, 20vw, 145px);
+    opacity: 0.38;
+  }
+
+  .event-vase-left {
+    left: -20px;
+  }
+
+  .event-vase-right {
+    right: -20px;
+  }
+
+  .event-emblem {
+    top: 72px;
+    left: 50%;
+    width: clamp(62px, 8vw, 104px);
+    transform: translateX(-50%);
+    opacity: 0.14;
+  }
+
+  .event-flourish {
+    bottom: 4px;
+    left: 50%;
+    width: clamp(170px, 22vw, 270px);
+    transform: translateX(-50%);
+    opacity: 0.08;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: relative;
+    z-index: 40;
+    width: 100%;
+    min-height: 64px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(213, 176, 112, 0.26);
+    background: linear-gradient(
+      180deg,
+      rgba(8, 14, 25, 0.96) 0%,
+      rgba(13, 21, 34, 0.86) 100%
+    );
+    backdrop-filter: blur(8px);
+  }
+
+  .site-header-split {
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-emblem {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(
+      145deg,
+      rgba(var(--gold-rgb), 0.24),
+      rgba(142, 103, 55, 0.14)
+    );
+    border: 1px solid rgba(var(--gold-rgb), 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 14px rgba(var(--gold-rgb), 0.28);
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: linear-gradient(
+      180deg,
+      var(--gold-light) 0%,
+      var(--gold-bright) 55%,
+      var(--gold-deep) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ---------- Tipografi ---------- */
+  .display {
+    font-family: var(--font-display);
+  }
+
+  .championship-title {
+    font-family: var(--font-display) !important;
+    font-weight: 800;
+    letter-spacing: 0.005em;
+    line-height: 1.06;
+    text-transform: uppercase;
+  }
+
+  .gold-text {
+    background: linear-gradient(
+      180deg,
+      var(--gold-light) 0%,
+      var(--gold-bright) 45%,
+      var(--gold-mid) 85%,
+      var(--gold-deep) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ---------- Panel & kartu ---------- */
+  .gold-panel,
+  .panel-dark,
+  .team-card {
+    border: var(--panel-border);
+    border-radius: 20px;
+    background: var(--panel-gradient);
+    box-shadow: var(--panel-shadow);
+  }
+
+  .badge-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, var(--gold-light), var(--gold-mid));
+    color: var(--bg-obsidian);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.32);
+  }
+
+  /* ---------- Tombol aksi utama ---------- */
+  .gold-action-btn,
+  .gold-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid var(--gold-light);
+    border-radius: 12px;
+    background: linear-gradient(
+      135deg,
+      var(--gold-light) 0%,
+      var(--gold-bright) 35%,
+      var(--gold-mid) 70%,
+      var(--gold-deep) 100%
+    );
+    color: var(--bg-obsidian);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 5px 18px rgba(var(--gold-rgb), 0.36);
+    transition:
+      transform 0.16s ease,
+      filter 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  .gold-action-btn:hover,
+  .gold-button:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 7px 24px rgba(var(--gold-rgb), 0.5);
+    transform: translateY(-1px);
+  }
+
+  .gold-action-btn:active,
+  .gold-button:active {
+    transform: translateY(1px);
+  }
+
+  .gold-action-btn:disabled,
+  .gold-action-btn.is-disabled,
+  .gold-action-btn[aria-disabled="true"],
+  .gold-button:disabled,
+  .gold-button[aria-disabled="true"] {
+    background: linear-gradient(135deg, #2C2925 0%, #1F1D1A 100%) !important;
+    border: 1px solid rgba(160, 155, 148, 0.28) !important;
+    color: rgba(200, 195, 188, 0.45) !important;
+    box-shadow: none !important;
+    filter: grayscale(1) opacity(0.68) !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+  }
+
+  /* ---------- Tombol sekunder / kembali ---------- */
+  .btn-back-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border: 1px solid rgba(252, 227, 138, 0.45);
+    border-radius: 12px;
+    background: rgba(17, 26, 41, 0.96);
+    color: #FCE38A;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .btn-back-gold:hover {
+    background: rgba(28, 41, 59, 0.98);
+    border-color: #FFF7D6;
+    color: var(--gold-light);
+  }
+
+  .btn-back-gold:active {
+    transform: translateY(1px);
+  }
+
+  .site-header-split .btn-back-gold span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---------- Tab / filter kategori ---------- */
+  .filter-tab-btn {
+    padding: 9px 10px;
+    border: 1px solid rgba(213, 176, 112, 0.32);
+    border-radius: 10px;
+    background: rgba(17, 26, 41, 0.92);
+    color: #FBF6EA;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+      background 0.16s ease,
+      border-color 0.16s ease,
+      color 0.16s ease;
+  }
+
+  .filter-tab-btn:hover {
+    border-color: rgba(252, 227, 138, 0.7);
+    background: rgba(27, 38, 54, 0.96);
+  }
+
+  .filter-tab-btn.active {
+    border-color: #FFF7D6;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-mid));
+    color: var(--bg-obsidian);
+  }
+
+  /* ---------- Input & select ---------- */
+  .form-input,
+  .form-select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    border-radius: 12px;
+    background: #0c1421;
+    color: #FBF6EA;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+  }
+
+  .voter-name-input {
+    background: #1b2a3c;
+    border-color: rgba(212, 175, 55, 0.68);
+  }
+
+  .form-input.voter-name-input::placeholder {
+    color: #fce38a;
+    opacity: 0.92;
+  }
+
+  .form-input::placeholder,
+  .form-select::placeholder {
+    color: var(--text-muted);
+  }
+
+  .form-input:focus,
+  .form-select:focus {
+    border-color: #FFF7D6;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+  }
+
+  .form-input:disabled,
+  .form-select:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: rgba(4, 7, 13, 0.88);
+    backdrop-filter: blur(5px);
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 480px;
+    max-height: 92dvh;
+    overflow: hidden;
+    border: 1px solid rgba(252, 227, 138, 0.38);
+    border-radius: 20px;
+    background: var(--panel-gradient);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95);
+  }
+
+  .modal-card.wide {
+    max-width: 860px;
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  }
+
+  .modal-body {
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .close-x-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 1px solid rgba(252, 227, 138, 0.45);
+    border-radius: 10px;
+    background: rgba(17, 26, 41, 0.96);
+    color: #FCE38A;
+  }
+
+  .close-x-btn:hover {
+    background: rgba(28, 41, 59, 0.98);
+    border-color: #FFF7D6;
+  }
+
+  /* ---------- Ornamen ---------- */
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ornament-line::before,
+  .ornament-line::after {
+    height: 1px;
+    flex: 1;
+    content: "";
+    background: linear-gradient(90deg, transparent, #D4AF37);
+  }
+
+  .ornament-line::after {
+    background: linear-gradient(90deg, #D4AF37, transparent);
+  }
+
+  @keyframes gold-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(90deg, #111a29, #354157, #111a29);
+    background-size: 200% 100%;
+    animation: gold-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+/* ============================================================
+   RESPONSIF — Mobile & Desktop
+   ============================================================ */
+
+@media (min-width: 640px) {
+  .site-header {
+    min-height: 70px;
+    padding: 14px 24px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+    letter-spacing: 0.2em;
+  }
+
+  .site-header-split .btn-back-gold {
+    font-size: 12.5px;
+  }
+}
+
+@media (min-width: 768px) {
+  .pasopati-column {
+    width: 30px;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-header-split {
+    gap: 8px;
+  }
+
+  .site-header-split .btn-back-gold {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: calc(100% - 5rem);
+    justify-content: flex-start;
+    padding: 9px 11px;
+    font-size: 11.5px;
+  }
+
+  .site-header-split .btn-back-gold span:last-child {
+    min-width: 0;
+  }
+
+  .brand-emblem {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-title {
+    max-width: 130px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 767px) {
+  .event-curtain {
+    width: min(43vw, 240px);
+    opacity: 0.68;
+  }
+
+  .event-statue {
+    display: none;
+  }
+
+  .event-vase {
+    display: block;
+  }
+
+  .event-emblem {
+    top: 74px;
+    width: 62px;
+    opacity: 0.16;
+  }
+
+  .event-flourish {
+    bottom: 58px;
+    width: 170px;
+    opacity: 0.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-action-btn,
+  .gold-button,
+  .btn-back-gold,
+  .filter-tab-btn {
+    transition: none;
+  }
+
+  .gold-action-btn:hover,
+  .gold-button:hover,
+  .btn-back-gold:active,
+  .gold-action-btn:active,
+  .gold-button:active {
+    transform: none;
+  }
+}

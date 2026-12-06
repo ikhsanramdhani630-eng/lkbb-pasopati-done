@@ -1,0 +1,3 @@
+module.exports=[63588,a=>{"use strict";var b=a.i(7997);a.s(["default",0,function(){return(0,b.jsxs)("div",{className:"mx-auto max-w-xl px-5 py-20","aria-label":"Memuat konten",role:"status",children:[(0,b.jsx)("div",{className:"gold-shimmer h-8 rounded-lg"}),(0,b.jsx)("div",{className:"gold-shimmer mt-5 h-72 rounded-[18px]"}),(0,b.jsx)("span",{className:"sr-only",children:"Memuat..."})]})}])},45538,function(a){a.n(a.i(63588))}];
+
+//# sourceMappingURL=app_loading_tsx_0a1flg9zlyjg1._.js.map

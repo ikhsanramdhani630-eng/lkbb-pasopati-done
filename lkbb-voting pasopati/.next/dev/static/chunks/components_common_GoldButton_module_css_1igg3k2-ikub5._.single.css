@@ -1,0 +1,78 @@
+/* [project]/components/common/GoldButton.module.css [app-client] (css) */
+.GoldButton-module__fC8NjG__orbit {
+  box-sizing: border-box;
+  border: 1px solid var(--gold-light);
+  background: linear-gradient(135deg,
+    var(--gold-light) 0%,
+    var(--gold-bright) 35%,
+    var(--gold-mid) 70%,
+    var(--gold-deep) 100%);
+  max-width: 100%;
+  min-height: 44px;
+  color: var(--bg-obsidian);
+  letter-spacing: .04em;
+  text-align: center;
+  text-transform: uppercase;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 5px 18px rgba(var(--gold-rgb), .36);
+  border-radius: 12px;
+  justify-content: center;
+  align-items: center;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: transform .16s, filter .16s, box-shadow .16s;
+  display: inline-flex;
+}
+
+.GoldButton-module__fC8NjG__orbit:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 7px 24px rgba(var(--gold-rgb), .5);
+  transform: translateY(-1px);
+}
+
+.GoldButton-module__fC8NjG__orbit:active {
+  transform: translateY(1px);
+}
+
+.GoldButton-module__fC8NjG__orbit:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.GoldButton-module__fC8NjG__orbit:disabled, .GoldButton-module__fC8NjG__orbit[aria-disabled="true"] {
+  color: #c8c3bc73 !important;
+  box-shadow: none !important;
+  filter: grayscale() opacity(.68) !important;
+  cursor: not-allowed !important;
+  background: linear-gradient(135deg, #2c2925 0%, #1f1d1a 100%) !important;
+  border-color: #a09b9447 !important;
+  transform: none !important;
+}
+
+.GoldButton-module__fC8NjG__label {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .GoldButton-module__fC8NjG__orbit {
+    letter-spacing: .02em;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .GoldButton-module__fC8NjG__orbit, .GoldButton-module__fC8NjG__orbit:hover, .GoldButton-module__fC8NjG__orbit:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+/*# sourceMappingURL=components_common_GoldButton_module_css_1igg3k2-ikub5._.single.css.map*/

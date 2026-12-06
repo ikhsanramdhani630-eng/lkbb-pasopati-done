@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/jadwal/layout,_N_T_/jadwal/page,_N_T_/jadwal"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/jadwal/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/924fb96d1b5abfaa1413fef3223979c995f9ec41f65d7ede69009f5a5ec98551/$/jadwal",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/jadwal/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,107 @@
+.panel.panel {
+  --gold-orbit-play-state: paused;
+  --gold-orbit-hint: auto;
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(var(--gold-rgb), 0.38);
+  border-radius: 20px;
+  background: linear-gradient(
+    160deg,
+    rgba(27, 38, 54, 0.96) 0%,
+    rgba(13, 21, 34, 0.98) 100%
+  );
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.78);
+}
+
+.panel[data-orbit-active="true"] {
+  --gold-orbit-play-state: running;
+  --gold-orbit-hint: transform;
+}
+
+.panel::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: var(--lkbb-card-ring-size, max(200%, 600px));
+  aspect-ratio: 1;
+  content: "";
+  pointer-events: none;
+
+  background: conic-gradient(
+    from 0deg,
+    #101a2a 0deg,
+    #a57727 55deg,
+    #FFF7D6 90deg,
+    #FCE38A 120deg,
+    #9E6E16 165deg,
+    #101a2a 205deg,
+    var(--gold-mid) 275deg,
+    var(--gold-light) 310deg,
+    #101a2a 360deg
+  );
+
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: gold-card-spin 4s linear infinite;
+  animation-play-state: var(--gold-orbit-play-state);
+  will-change: var(--gold-orbit-hint);
+}
+
+.panel::after {
+  position: absolute;
+  z-index: 1;
+  inset: 4px;
+  border-radius: 16px;
+  background: linear-gradient(
+    160deg,
+    rgba(27, 38, 54, 0.96) 0%,
+    rgba(13, 21, 34, 0.98) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.panel.gold::after {
+  background: linear-gradient(
+    180deg,
+    var(--gold-light) 0%,
+    var(--gold-bright) 45%,
+    var(--gold-mid) 85%,
+    var(--gold-deep) 100%
+  );
+}
+
+.panel.podium {
+  border-radius: 18px 18px 0 0;
+}
+
+.panel.podium::after {
+  border-radius: 14px 14px 0 0;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+@keyframes gold-card-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel::before {
+    animation: none;
+    will-change: auto;
+  }
+}
